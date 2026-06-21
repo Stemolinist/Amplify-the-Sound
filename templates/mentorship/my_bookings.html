@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}My Bookings — Amplify the Sound{% endblock %}
+
+{% block content %}
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-2xl font-bold text-slate-900">My Bookings</h1>
+  <a href="{% url 'browse' %}" class="rounded-lg bg-indigo-600 text-white px-4 py-2 font-medium hover:bg-indigo-700">+ Book another</a>
+</div>
+
+{% for booking in bookings %}
+  <div class="bg-white border border-slate-200 rounded-xl p-5 mb-3">
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <p class="font-semibold text-slate-900">{{ booking.student_name }}{% if booking.student_grade %} <span class="text-slate-400 font-normal">· {{ booking.student_grade }}</span>{% endif %}</p>
+        <p class="text-slate-700">with {{ booking.slot.mentor.display_name }}</p>
+        <p class="text-sm text-slate-500">{{ booking.slot.start|date:"l, F j · g:i a" }}–{{ booking.slot.end|date:"g:i a" }} · {{ booking.slot.location }}</p>
+        {% if booking.goals %}<p class="text-sm text-slate-600 mt-2">🎯 {{ booking.goals }}</p>{% endif %}
+      </div>
+      {% if not booking.slot.is_past %}
+        <form method="post" action="{% url 'cancel_booking' booking.pk %}" onsubmit="return confirm('Cancel this lesson?')">
+          {% csrf_token %}
+          <button class="text-sm text-slate-400 hover:text-red-600">Cancel</button>
+        </form>
+      {% endif %}
+    </div>
+    {% if booking.notes.all %}
+      {% include "mentorship/_notes.html" with booking=booking can_add=False %}
+    {% endif %}
+  </div>
+{% empty %}
+  <p class="text-slate-500">You haven't booked any lessons yet. <a href="{% url 'browse' %}" class="text-indigo-600 font-medium">Find one →</a></p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Welcome — Amplify the Sound{% endblock %}
+
+{% block content %}
+<div class="max-w-xl mx-auto text-center">
+  <h1 class="text-3xl font-bold text-slate-900 mb-2">Welcome! Who are you?</h1>
+  <p class="text-slate-600 mb-8">Pick the role that fits you. This sets up the right home screen.</p>
+
+  <form method="post" class="space-y-3 text-left">
+    {% csrf_token %}
+    {% for value, label in roles %}
+      <label class="flex items-start gap-3 bg-white border border-slate-200 rounded-xl p-4 cursor-pointer hover:border-indigo-400 has-[:checked]:border-indigo-600 has-[:checked]:ring-2 has-[:checked]:ring-indigo-200">
+        <input type="radio" name="role" value="{{ value }}" class="mt-1" required>
+        <span>
+          <span class="font-semibold text-slate-900">{{ label }}</span>
+          <span class="block text-sm text-slate-500">
+            {% if value == 'MENTOR' %}Interlake student offering lessons.
+            {% elif value == 'PARENT' %}Booking lessons for an elementary student.
+            {% else %}Sherwood Forest music teacher overseeing the program.{% endif %}
+          </span>
+        </span>
+      </label>
+    {% endfor %}
+    <button class="w-full rounded-lg bg-indigo-600 text-white px-4 py-3 font-semibold hover:bg-indigo-700">Continue</button>
+  </form>
+</div>
+{% endblock %}

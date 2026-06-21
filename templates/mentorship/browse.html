@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Find Lessons — Amplify the Sound{% endblock %}
+
+{% block content %}
+<h1 class="text-2xl font-bold text-slate-900 mb-2">Find a lesson</h1>
+<p class="text-slate-500 mb-6">Open times offered by Interlake High School mentors.</p>
+
+<form method="get" class="mb-6 flex gap-2">
+  <input type="text" name="q" value="{{ q }}" placeholder="Search by instrument or mentor name"
+         class="flex-1 rounded-lg border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none">
+  <button class="rounded-lg bg-indigo-600 text-white px-4 py-2 font-medium hover:bg-indigo-700">Search</button>
+  {% if q %}<a href="{% url 'browse' %}" class="rounded-lg border border-slate-300 px-4 py-2 text-slate-600 hover:bg-slate-50">Clear</a>{% endif %}
+</form>
+
+<div class="grid sm:grid-cols-2 gap-4">
+  {% for slot in slots %}
+    <div class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col">
+      <div class="flex items-center gap-2 mb-1">
+        <span class="font-semibold text-slate-900">{{ slot.mentor.display_name }}</span>
+        {% if slot.mentor.mentor_profile.grade %}<span class="text-xs text-slate-400">Grade {{ slot.mentor.mentor_profile.grade }}</span>{% endif %}
+      </div>
+      {% if slot.mentor.mentor_profile.instruments %}
+        <div class="flex flex-wrap gap-1 mb-2">
+          {% for inst in slot.mentor.mentor_profile.instrument_list %}
+            <span class="bg-indigo-50 text-indigo-700 text-xs rounded-full px-2 py-0.5">{{ inst }}</span>
+          {% endfor %}
+        </div>
+      {% endif %}
+      <p class="text-slate-700 font-medium">{{ slot.start|date:"l, F j" }}</p>
+      <p class="text-slate-500 text-sm">{{ slot.start|date:"g:i a" }}–{{ slot.end|date:"g:i a" }} · {{ slot.location }}</p>
+      {% if slot.note %}<p class="text-sm text-slate-500 mt-1">{{ slot.note }}</p>{% endif %}
+      <a href="{% url 'book_slot' slot.pk %}" class="mt-4 rounded-lg bg-indigo-600 text-white text-center px-4 py-2 font-medium hover:bg-indigo-700">Book this lesson</a>
+    </div>
+  {% empty %}
+    <p class="text-slate-500 col-span-full">No open lesson times{% if q %} match "{{ q }}"{% endif %} right now. Check back soon!</p>
+  {% endfor %}
+</div>
+{% endblock %}

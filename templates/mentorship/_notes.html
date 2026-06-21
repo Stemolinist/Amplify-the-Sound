@@ -1,0 +1,20 @@
+{# Renders the lesson notes for a booking, plus an add-note form if can_add. #}
+<div class="mt-3 border-t border-slate-100 pt-3">
+  <p class="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-2">Lesson notes</p>
+  {% for note in booking.notes.all %}
+    <div class="text-sm bg-slate-50 rounded-lg px-3 py-2 mb-2">
+      <p class="whitespace-pre-line">{{ note.body }}</p>
+      <p class="text-xs text-slate-400 mt-1">— {{ note.author.display_name }}, {{ note.created_at|date:"M j, g:i a" }}</p>
+    </div>
+  {% empty %}
+    <p class="text-sm text-slate-400 mb-2">No notes yet.</p>
+  {% endfor %}
+
+  {% if can_add %}
+    <form method="post" action="{% url 'add_note' booking.pk %}" class="mt-2 flex flex-col gap-2">
+      {% csrf_token %}
+      {{ note_form.body }}
+      <button class="self-start rounded-lg bg-slate-800 text-white px-3 py-1.5 text-sm font-medium hover:bg-slate-900">Add note</button>
+    </form>
+  {% endif %}
+</div>

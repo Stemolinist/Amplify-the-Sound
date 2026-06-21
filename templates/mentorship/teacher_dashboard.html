@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Teacher Dashboard — Amplify the Sound{% endblock %}
+
+{% block content %}
+<h1 class="text-2xl font-bold text-slate-900 mb-6">Music Teacher Dashboard</h1>
+
+<div class="grid lg:grid-cols-2 gap-8">
+  <!-- Lessons -->
+  <section>
+    <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-400 mb-3">Lessons ({{ bookings|length }})</h2>
+    {% for booking in bookings %}
+      <div class="bg-white border border-slate-200 rounded-xl p-4 mb-3">
+        <p class="font-semibold text-slate-900">{{ booking.student_name }}{% if booking.student_grade %} <span class="font-normal text-slate-400">· {{ booking.student_grade }}</span>{% endif %}</p>
+        <p class="text-sm text-slate-600">with {{ booking.slot.mentor.display_name }}
+          {% if booking.slot.mentor.mentor_profile.instruments %}({{ booking.slot.mentor.mentor_profile.instruments }}){% endif %}</p>
+        <p class="text-sm text-slate-500">{{ booking.slot.start|date:"M j, Y · g:i a" }}</p>
+        <p class="text-xs text-slate-400 mt-1">Booked by {{ booking.booked_by.display_name }}{% if booking.goals %} · 🎯 {{ booking.goals }}{% endif %}</p>
+        {% include "mentorship/_notes.html" with booking=booking can_add=True %}
+      </div>
+    {% empty %}
+      <p class="text-slate-500">No lessons booked yet.</p>
+    {% endfor %}
+  </section>
+
+  <!-- Suggestions -->
+  <section>
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-400">Suggested students</h2>
+      <a href="{% url 'suggestion_create' %}" class="text-sm rounded-lg bg-indigo-600 text-white px-3 py-1.5 font-medium hover:bg-indigo-700">+ Suggest</a>
+    </div>
+    {% for s in suggestions %}
+      <div class="bg-white border border-slate-200 rounded-xl p-4 mb-3 {% if s.resolved %}opacity-60{% endif %}">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <p class="font-semibold text-slate-900">{{ s.student_name }}
+              {% if s.student_grade %}<span class="font-normal text-slate-400">· {{ s.student_grade }}</span>{% endif %}
+              {% if s.instrument %}<span class="bg-indigo-50 text-indigo-700 text-xs rounded-full px-2 py-0.5 ml-1">{{ s.instrument }}</span>{% endif %}
+            </p>
+            <p class="text-sm text-slate-600 mt-1">{{ s.reason }}</p>
+            <p class="text-xs text-slate-400 mt-1">Suggested by {{ s.teacher.display_name }} · {{ s.created_at|date:"M j" }}</p>
+          </div>
+          <form method="post" action="{% url 'suggestion_toggle' s.pk %}">
+            {% csrf_token %}
+            <button class="text-xs whitespace-nowrap rounded-lg border px-3 py-1.5 font-medium
+              {% if s.resolved %}border-slate-300 text-slate-500 hover:bg-slate-50{% else %}border-emerald-300 text-emerald-700 hover:bg-emerald-50{% endif %}">
+              {% if s.resolved %}↺ Reopen{% else %}✓ Mark connected{% endif %}
+            </button>
+          </form>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-slate-500">No suggestions yet. Spot a student who'd love lessons? <a href="{% url 'suggestion_create' %}" class="text-indigo-600 font-medium">Suggest them →</a></p>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

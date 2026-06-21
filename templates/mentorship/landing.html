@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="text-center py-12">
+  <p class="text-5xl mb-4">🎻🎹🎸</p>
+  <h1 class="text-4xl font-bold text-slate-900 mb-3">Music mentorship, made simple.</h1>
+  <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+    Interlake High School musicians offer after-school lessons to Sherwood Forest
+    Elementary students. Find a time, book a lesson, and track progress — all in one place.
+  </p>
+  <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+    <a href="{% url 'account_login' %}" class="rounded-lg bg-indigo-600 text-white px-6 py-3 font-semibold hover:bg-indigo-700">
+      Sign in to get started
+    </a>
+  </div>
+</section>
+
+<section class="grid sm:grid-cols-3 gap-4 mt-8">
+  <div class="bg-white rounded-2xl border border-slate-200 p-6">
+    <p class="text-2xl mb-2">🎓</p>
+    <h3 class="font-semibold text-slate-900">High school mentors</h3>
+    <p class="text-sm text-slate-600 mt-1">Post the times you're free to teach and the instruments you play.</p>
+  </div>
+  <div class="bg-white rounded-2xl border border-slate-200 p-6">
+    <p class="text-2xl mb-2">👪</p>
+    <h3 class="font-semibold text-slate-900">Parents & students</h3>
+    <p class="text-sm text-slate-600 mt-1">Browse mentors, pick an open time, and book a lesson in seconds.</p>
+  </div>
+  <div class="bg-white rounded-2xl border border-slate-200 p-6">
+    <p class="text-2xl mb-2">🎼</p>
+    <h3 class="font-semibold text-slate-900">Music teachers</h3>
+    <p class="text-sm text-slate-600 mt-1">See who's taking lessons, read lesson notes, and suggest students.</p>
+  </div>
+</section>
+
+{% if debug %}
+<section class="mt-10 bg-amber-50 border border-amber-200 rounded-2xl p-6">
+  <h3 class="font-semibold text-amber-800">Demo quick-login</h3>
+  <p class="text-sm text-amber-700 mb-3">No Google credentials needed — jump straight into a role to try it out.</p>
+  <div class="flex flex-wrap gap-3">
+    <a href="{% url 'dev_login' 'mentor' %}" class="rounded-lg bg-white border border-amber-300 px-4 py-2 text-sm font-medium hover:bg-amber-100">🎓 Enter as Mentor</a>
+    <a href="{% url 'dev_login' 'parent' %}" class="rounded-lg bg-white border border-amber-300 px-4 py-2 text-sm font-medium hover:bg-amber-100">👪 Enter as Parent</a>
+    <a href="{% url 'dev_login' 'teacher' %}" class="rounded-lg bg-white border border-amber-300 px-4 py-2 text-sm font-medium hover:bg-amber-100">🎼 Enter as Teacher</a>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

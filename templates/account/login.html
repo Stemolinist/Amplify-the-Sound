@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load socialaccount %}
+{% block title %}Sign in — Amplify the Sound{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto">
+  <h1 class="text-2xl font-bold text-slate-900 mb-1 text-center">Sign in</h1>
+  <p class="text-slate-500 text-center mb-6">Welcome to the music mentorship program.</p>
+
+  {% if google_oauth_enabled %}
+    <a href="{% provider_login_url 'google' %}"
+       class="flex items-center justify-center gap-3 w-full rounded-lg border border-slate-300 bg-white px-4 py-3 font-medium text-slate-700 hover:bg-slate-50">
+      <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5h-1.9V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8a12 12 0 1 1 0-24c3.1 0 5.9 1.2 8 3.1l5.7-5.7A20 20 0 1 0 24 44a20 20 0 0 0 19.6-23.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8A12 12 0 0 1 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7A20 20 0 0 0 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A12 12 0 0 1 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5A20 20 0 0 0 24 44z"/><path fill="#1976D2" d="M43.6 20.5H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2c-.4.4 6.6-4.8 6.6-14.8 0-1.3-.1-2.7-.4-3.5z"/></svg>
+      Sign in with Google
+    </a>
+    <div class="flex items-center gap-3 my-5 text-slate-400 text-sm">
+      <span class="h-px flex-1 bg-slate-200"></span>or<span class="h-px flex-1 bg-slate-200"></span>
+    </div>
+  {% endif %}
+
+  <form method="post" action="{% url 'account_login' %}" class="space-y-4 bg-white border border-slate-200 rounded-2xl p-6">
+    {% csrf_token %}
+    {% for field in form %}
+      {% if field.name != 'remember' %}
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1" for="{{ field.id_for_label }}">{{ field.label }}</label>
+          <input type="{% if field.name == 'password' %}password{% elif field.name == 'login' %}email{% else %}text{% endif %}"
+                 name="{{ field.html_name }}" id="{{ field.id_for_label }}"
+                 {% if field.value %}value="{{ field.value }}"{% endif %}
+                 class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none">
+          {% for error in field.errors %}<p class="text-xs text-red-600 mt-1">{{ error }}</p>{% endfor %}
+        </div>
+      {% endif %}
+    {% endfor %}
+    {% for error in form.non_field_errors %}<p class="text-sm text-red-600">{{ error }}</p>{% endfor %}
+    {% if redirect_field_value %}<input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">{% endif %}
+    <button class="w-full rounded-lg bg-indigo-600 text-white px-4 py-2.5 font-semibold hover:bg-indigo-700">Sign in</button>
+    <p class="text-center text-sm text-slate-500">
+      No account? <a href="{% url 'account_signup' %}" class="text-indigo-600 font-medium">Sign up</a>
+    </p>
+  </form>
+
+  {% if debug %}
+    <div class="mt-6 bg-amber-50 border border-amber-200 rounded-2xl p-5">
+      <p class="text-sm font-semibold text-amber-800 mb-2">Demo quick-login</p>
+      <div class="flex flex-wrap gap-2">
+        <a href="{% url 'dev_login' 'mentor' %}" class="rounded-lg bg-white border border-amber-300 px-3 py-1.5 text-sm hover:bg-amber-100">🎓 Mentor</a>
+        <a href="{% url 'dev_login' 'parent' %}" class="rounded-lg bg-white border border-amber-300 px-3 py-1.5 text-sm hover:bg-amber-100">👪 Parent</a>
+        <a href="{% url 'dev_login' 'teacher' %}" class="rounded-lg bg-white border border-amber-300 px-3 py-1.5 text-sm hover:bg-amber-100">🎼 Teacher</a>
+      </div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

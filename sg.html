@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>
+            
+    Signup
+
+        </title>
+        
+        
+    </head>
+    <body>
+        
+            
+            <div>
+                <strong>Menu:</strong>
+                <ul>
+                    
+                        
+                        
+                            <li>
+                                <a href="/accounts/login/">Sign In</a>
+                            </li>
+                        
+                        
+                        
+                            <li>
+                                <a href="/accounts/signup/">Sign Up</a>
+                            </li>
+                        
+                    
+                </ul>
+            </div>
+            
+    <h1>
+        Sign Up
+    </h1>
+
+    
+        
+    <p>
+        Already have an account? Then please <a href="/accounts/login/">sign in</a>.
+    </p>
+
+    
+        
+        
+<form method="post"
+      action="/accounts/signup/">
+    
+                <input type="hidden" name="csrfmiddlewaretoken" value="7g8N2lcgfxoKVwVtsd9mh4XARi5nbHgox0ZbUlBZ4bE0CvzSiOlL4qkRos8ZCBWd">
+                <p>
+    <label for="id_email">Email:</label>
+    <input type="email" name="email" autocomplete="email" placeholder="Email address" maxlength="320" required id="id_email">
+    
+    
+  </p>
+
+  
+  <p>
+    <label for="id_password1">Password:</label>
+    <input type="password" name="password1" placeholder="Password" autocomplete="new-password" required aria-describedby="id_password1_helptext" id="id_password1">
+    
+      <span class="helptext" id="id_password1_helptext"><ul><li>Your password can’t be too similar to your other personal information.</li><li>Your password must contain at least 8 characters.</li><li>Your password can’t be a commonly used password.</li><li>Your password can’t be entirely numeric.</li></ul></span>
+    
+    
+  </p>
+
+  
+  <p>
+    <label for="id_password2">Password (again):</label>
+    <input type="password" name="password2" placeholder="Password (again)" autocomplete="new-password" required id="id_password2">
+    
+    
+      
+    
+  </p>
+
+                
+            
+    
+                
+
+<button
+
+
+
+
+type="submit"
+>
+
+                    Sign Up
+                
+</button>
+
+            
+</form>
+
+    
+    
+    
+        
+
+
+
+
+    
+        <hr>
+
+        <h2>
+            Or use a third-party
+        </h2>
+
+    
+    
+
+
+    
+<ul>
+    
+        
+            
+            
+            <li>
+    <a title="Google" href="/accounts/google/login/?process=login">Google</a>
+</li>
+
+        
+    
+</ul>
+
+
+
+    
+
+
+
+
+    
+
+        
+        
+        
+    </body>
+</html>
